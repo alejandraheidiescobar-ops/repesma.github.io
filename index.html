@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPESMA | Sistema de gestión</title>
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- Biblioteca para leer y generar archivos Excel -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <!-- Códigos de barras y lector por cámara -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js" defer></script>
+
+    <!-- Bibliotecas para generar PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+    <script src="js/retenes.js" defer></script>
+    <script src="js/app.js" defer></script>
+    <script src="js/ventas.js" defer></script>
+    <script src="js/mejoras.js" defer></script>
+    <script src="js/extras.js" defer></script>
+    <script src="js/panel.js" defer></script>
+</head>
+<body>
+
+    <div class="layout">
+
+        <!-- MENÚ LATERAL -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <!-- Coloca tu logo en assets/repesma_logo.png -->
+                <img src="assets/repesma_logo.png" alt="Logo REPESMA"
+                     onerror="this.style.display='none'">
+                <h2>REPESMA</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button type="button" data-tab="inicio" class="active">⌂ &nbsp; Inicio</button>
+
+                <p class="menu-titulo">GESTIÓN COMERCIAL</p>
+                <button type="button" data-tab="compras">▣ &nbsp; Compras</button>
+                <button type="button" data-tab="ventas">▣ &nbsp; Ventas</button>
+                <button type="button" data-tab="detalle_venta">▤ &nbsp; Detalle de venta</button>
+
+                <p class="menu-titulo">INVENTARIO</p>
+                <button type="button" data-tab="productos">□ &nbsp; Productos</button>
+                <button type="button" data-tab="barras">║ &nbsp; Códigos de barras</button>
+                <button type="button" data-tab="categorias">▧ &nbsp; Categorías</button>
+
+                <p class="menu-titulo">CONTACTOS</p>
+                <button type="button" data-tab="proveedores">♙ &nbsp; Proveedores</button>
+                <button type="button" data-tab="clientes">♙ &nbsp; Clientes</button>
+                <button type="button" data-tab="vendedores">♙ &nbsp; Vendedores</button>
+
+                <p class="menu-titulo">FINANZAS</p>
+                <button type="button" data-tab="gastos">＄ &nbsp; Gastos</button>
+                <button type="button" data-tab="finanzas">◈ &nbsp; Financiamiento</button>
+
+                <p class="menu-titulo">SISTEMA</p>
+                <button type="button" data-tab="admin">⚙ &nbsp; Panel de administración</button>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="main-container">
+
+            <!-- Solo se ve en la pestaña Panel de administración -->
+            <div id="panelAdmin" hidden>
+            <header class="topbar">
+                <div>
+                    <h1>Panel de administración</h1>
+                    <p class="topbar-subtitle">Gestión de inventario y operaciones</p>
+                </div>
+
+                <div class="header-actions">
+                    <span id="estadoExcel">Excel no conectado</span>
+
+                    <label for="archivoExcel" class="btn btn-importar">
+                        ↑ Importar Excel
+                    </label>
+
+                    <input type="file" id="archivoExcel"
+                           accept=".xlsx,.xls" hidden>
+
+                    <button type="button" id="exportarExcel"
+                            class="btn btn-exportar">
+                        ↓ Exportar Excel
+                    </button>
+                </div>
+            </header>
+            </div>
+
+            <main id="contenido"></main>
+        </div>
+    </div>
+
+    <!-- VENTANA PARA AGREGAR Y EDITAR REGISTROS -->
+    <div id="modal" class="modal" style="display:none;">
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h2>Registro</h2>
+                <button type="button" class="cerrar-modal"
+                        data-cerrar-modal aria-label="Cerrar">×</button>
+            </div>
+
+            <form id="formulario">
+                <div id="camposFormulario" class="form-grid"></div>
+
+                <div class="modal-acciones">
+                    <button type="button" class="btn btn-secundario"
+                            data-cerrar-modal>Cancelar</button>
+                    <button type="submit" class="btn btn-principal">
+                        Guardar registro
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
